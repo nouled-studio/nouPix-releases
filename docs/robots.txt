@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noupix.nouled.com/sitemap.xml

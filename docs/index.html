@@ -3,11 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nouPix · free, open-source LED pixel mapping</title>
-<meta name="description" content="nouPix maps your LED fixtures, plays effects, shaders, video and window capture on them in zones and layers, follows the music, and sends it all out over Art-Net, sACN or DDP. Free and open source (AGPL-3.0), for macOS, Windows, Linux and Raspberry Pi.">
-<meta property="og:title" content="nouPix · free, open-source LED pixel mapping">
+<title>nouPix · Free, open-source LED pixel mapping software</title>
+<meta name="description" content="nouPix is free, open-source LED mapping software for LED installations: map LED strips, matrices and pixels, play effects, shaders, video and live input in zones and layers, follow the music, and send Art-Net, sACN or DDP. For macOS, Windows, Linux and Raspberry Pi.">
+<link rel="canonical" href="https://noupix.nouled.com/">
+<meta name="keywords" content="open source LED mapping software, free LED pixel mapping software, LED mapping program, pixel mapper, Art-Net software, sACN, DDP, WLED, LED matrix, LED installation software, DMX pixel mapping">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nouPix">
+<meta property="og:url" content="https://noupix.nouled.com/">
+<meta property="og:title" content="nouPix · Free, open-source LED pixel mapping software">
 <meta property="og:description" content="Map LED fixtures, play effects in zones and layers, follow the music, send Art-Net, sACN or DDP. Free and open source.">
 <meta property="og:image" content="https://noupix.nouled.com/img/og.jpg">
+<meta property="og:image:alt" content="nouPix, free open-source LED pixel mapping software, playing a geometric show in four zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nouPix · Free, open-source LED pixel mapping software">
+<meta name="twitter:description" content="Map LED fixtures, play effects in zones and layers, follow the music, send Art-Net, sACN or DDP. Free and open source.">
+<meta name="twitter:image" content="https://noupix.nouled.com/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "nouPix",
+  "alternateName": "nouPix LED mapper",
+  "description": "Free, open-source LED pixel mapping software for LED installations: map LED fixtures, play effects, shaders, video and live input in zones and layers, and send Art-Net, sACN or DDP.",
+  "url": "https://noupix.nouled.com/",
+  "downloadUrl": "https://github.com/nouled-studio/nouPix/releases/latest",
+  "codeRepository": "https://github.com/nouled-studio/nouPix",
+  "sameAs": ["https://github.com/nouled-studio/nouPix"],
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "LED pixel mapping",
+  "operatingSystem": "Windows 10+, macOS 12+, Linux, Raspberry Pi",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "isAccessibleForFree": true,
+  "image": "https://noupix.nouled.com/img/og.jpg",
+  "screenshot": "https://noupix.nouled.com/img/app-hero.webp",
+  "keywords": "open source LED mapping software, LED pixel mapping, pixel mapper, Art-Net, sACN, DDP, WLED, LED matrix",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Organization", "name": "nouled studio" }
+}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is nouPix?","acceptedAnswer":{"@type":"Answer","text":"nouPix is free, open-source LED pixel mapping software. You draw or import your LED fixtures (strips, matrices, rings, single lights), play effects, shaders, images, video, cameras or live streams on them, store looks as scenes, and send the result to your LED controllers over Art-Net, sACN or DDP."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. nouPix is free software under the GNU AGPL-3.0: no licence key, no paid edition. The full source code is on GitHub."}},{"@type":"Question","name":"Which computers does it run on?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 or newer and macOS 12 or newer have ready-made apps. Linux and Raspberry Pi run it from the source with Python 3.8 or newer."}},{"@type":"Question","name":"Which LED controllers does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any controller that takes Art-Net, sACN (E1.31) or DDP, including WLED. nouPix finds them on the network with Discovery and patches your fixtures onto their outputs."}}]}</script>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>html,body{margin:0;background:#000}</style>
@@ -136,6 +171,11 @@
 #noupix .np-sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:24px}
 #noupix .np-sechead h2{font:700 clamp(32px,4.4vw,56px)/1.02 var(--label);letter-spacing:.02em;text-transform:uppercase}
 #noupix .np-sechead .np-mono{color:var(--red);font-size:14px}
+#noupix .np-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+#noupix .np-q{border-top:1px solid var(--line3);padding-top:16px}
+#noupix .np-q h3{font:600 18px/1.3 var(--label);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+#noupix .np-q p{margin:0;color:var(--text2)}
+@media (max-width:800px){#noupix .np-faq{grid-template-columns:1fr}}
 #noupix .np-secsub{max-width:640px;margin-bottom:64px;color:var(--text2)}
 /* a strip of pixels between sections, with a light running along it */
 #noupix .np-strip{display:block;width:100%;height:16px;margin-top:136px}
@@ -307,14 +347,14 @@
   <section class="np-hero" id="np-top">
     <canvas class="np-field" data-led="hero" aria-hidden="true"></canvas>
     <div class="np-wrap">
-      <p class="np-label"><span class="np-red">LED pixel mapping</span> · Art&#8209;Net · Free &amp; open source</p>
+      <p class="np-label"><span class="np-red">LED pixel mapping software</span> · Art&#8209;Net · Free &amp; open source</p>
       <h1><span>Draw it.</span><span class="np-dim">Patch it.</span><span>Light it<span class="np-r" style="display:inline">.</span></span></h1>
-      <p class="np-lede">nouPix maps your LED fixtures, plays effects, shaders, video and window capture on them in <b>zones and layers</b>, follows the music, and sends it all out over Art-Net, sACN or DDP. <b>Free and open source</b>, for macOS, Windows, Linux and Raspberry Pi.</p>
+      <p class="np-lede">nouPix is <b>free, open-source LED mapping software</b>. It maps your LED fixtures, plays effects, shaders, video and window capture on them in <b>zones and layers</b>, follows the music, and sends it all out over Art-Net, sACN or DDP, on macOS, Windows, Linux and Raspberry Pi.</p>
       <div class="np-cta">
         <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
         <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
       </div>
-      <p class="np-meta"><span data-np="version">v1.6.2</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      <p class="np-meta"><span data-np="version">v1.6.4</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
     </div>
     <div class="np-wrap">
       <div class="np-zone np-shotwrap">
@@ -679,7 +719,7 @@
         </a>
       </div>
       <div class="np-dlmeta">
-        <span>Latest: <span data-np="version">v1.6.2</span><span data-np="date"></span></span>
+        <span>Latest: <span data-np="version">v1.6.4</span><span data-np="date"></span></span>
         <a data-np-href="/releases/latest" href="https://github.com/nouled-studio/nouPix/releases/latest">Release notes</a>
         <a data-np-href="/releases" href="https://github.com/nouled-studio/nouPix/releases">All versions</a>
         <a data-np-href="" href="https://github.com/nouled-studio/nouPix">Source code</a>
@@ -702,7 +742,7 @@
           <pre><code><span class="p">$ </span>git clone <span data-np-clone>https://github.com/nouled-studio/nouPix.git</span>
 <span class="p">$ </span>cd nouPix
 <span class="p">$ </span>python3 noupix.py
-<span class="c">  nouPix 1.6.2
+<span class="c">  nouPix 1.6.4
   Interface   http://127.0.0.1:8080/</span></code></pre>
         </div>
       </div>
@@ -736,6 +776,18 @@
         </a>
       </div>
       <p class="np-helpnote">The essentials are also in the <a data-np-href="#readme" href="https://github.com/nouled-studio/nouPix#readme">README</a>, every feature in detail in the <a data-np-href="/blob/main/docs/user-guide.md" href="https://github.com/nouled-studio/nouPix/blob/main/docs/user-guide.md">full reference</a>. nouPix is a free project with no support service: report bugs and requests on GitHub (you need a free GitHub account). Check the <a data-np-href="/issues" href="https://github.com/nouled-studio/nouPix/issues">open issues</a> first: yours may be there already.</p>
+    </div>
+  </section>
+
+  <section class="np-sec" id="np-faq">
+    <div class="np-wrap">
+      <div class="np-sechead"><span class="np-mono">//</span><h2>Questions</h2></div>
+      <div class="np-faq">
+        <div class="np-q"><h3>What is nouPix?</h3><p>nouPix is free, open-source LED pixel mapping software. You draw or import your LED fixtures (strips, matrices, rings, single lights), play effects, shaders, images, video, cameras or live streams on them, store looks as scenes, and send the result to your LED controllers over Art&#8209;Net, sACN or DDP.</p></div>
+        <div class="np-q"><h3>Is it really free?</h3><p>Yes. nouPix is free software under the GNU AGPL-3.0: no licence key, no paid edition. The full source code is on GitHub.</p></div>
+        <div class="np-q"><h3>Which computers does it run on?</h3><p>Windows 10 or newer and macOS 12 or newer have ready-made apps. Linux and Raspberry Pi run it from the source with Python 3.8 or newer.</p></div>
+        <div class="np-q"><h3>Which LED controllers does it work with?</h3><p>Any controller that takes Art&#8209;Net, sACN (E1.31) or DDP, including WLED. nouPix finds them on the network with Discovery and patches your fixtures onto their outputs.</p></div>
+      </div>
     </div>
   </section>
 
@@ -802,7 +854,7 @@
         <a href="#np-licence">Licence</a>
         <a href="https://www.nouled.com">nouled.com</a>
       </nav>
-      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.2</span> · free software under the GNU AGPL-3.0</p>
+      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.4</span> · free software under the GNU AGPL-3.0</p>
     </div>
   </footer>
 </div>
