@@ -354,7 +354,7 @@
         <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
         <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
       </div>
-      <p class="np-meta"><span data-np="version">v1.6.4</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      <p class="np-meta"><span data-np="version">v1.6.6</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
     </div>
     <div class="np-wrap">
       <div class="np-zone np-shotwrap">
@@ -369,7 +369,7 @@
     <div class="np-wrap">
       <div class="np-facts">
         <ul>
-          <li><b>70</b><span>built-in effects, music and touch too</span></li>
+          <li><b>71</b><span>built-in effects, music and touch too</span></li>
           <li><b>Layers</b><span>in zones, 8 blend modes</span></li>
           <li><b>8 / 16-bit</b><span>fixtures and dimming curves</span></li>
           <li><b>Art&#8209;Net · sACN · DDP</b><span>together, with discovery</span></li>
@@ -483,7 +483,7 @@
           <h3>Effects, shaders, video, capture and streams</h3>
           <p>From slow washes for architecture to hard chases for a show, on any part of the layout.</p>
           <ul class="np-list">
-            <li>70 built-in effects, sorted by mood, use, look and motion</li>
+            <li>71 built-in effects, sorted by mood, use, look and motion</li>
             <li>Your own ISF shaders, images and video: trim, loop, with or without sound</li>
             <li>Window capture, for example from other VJ software</li>
             <li><b>NDI and OMT streams in</b> from Resolume, TouchDesigner, OBS and other computers, as a source on any layer</li>
@@ -526,6 +526,7 @@
             <li>A pad on the computer, with the mouse or a touch screen</li>
             <li>Or a phone: <b>Interact</b> on the Remote page makes it a full-screen pad, with the fixtures on it</li>
             <li>Several people can play at once</li>
+            <li><b>Paint</b>: paint with light from a phone or the computer, with glow, neon and smoke brushes, a colour wheel and a palette</li>
           </ul>
         </div>
         <figure>
@@ -589,17 +590,17 @@
           </div>
           <ul class="np-list">
             <li><b>Art-Net, sACN and DDP together</b>: each controller has its own protocol</li>
-            <li>Outputs by universes or by pixels: give the pixels per output and nouPix works out the universes</li>
-            <li>Automatic addressing, each output's start and end, a Discovery window for the devices on the network (WLED too, added filled in) and a Channel monitor in its own window</li>
+            <li><b>Patch mode</b> per controller, set as the device is: universes per output, pixels per output (nouPix works out the universes), or each fixture at its own universe and channel; outputs can each have their own count</li>
+            <li>Automatic addressing, each output's start and end, a Discovery window for the devices on the network, which suggests a patch mode for each and a Channel monitor in its own window</li>
             <li><b>sACN</b> (E1.31) unicast or multicast, with a priority so a lighting desk can take over</li>
-            <li><b>DDP</b> for WLED, Advatek, Falcon and other pixel controllers: one run of channels, none skipped</li>
-            <li>16-bit fixtures, dimming curves, RGBW, gamma and colour trims</li>
+            <li><b>DDP</b> for pixel controllers that take it: one run of channels, none skipped</li>
+            <li>16-bit fixtures, dimming curves, RGBW and tunable white, gamma and colour trims</li>
             <li>Highlight lights fixtures on site: Trace, Flood, Color check, Spotlight, Pixel finder</li>
             <li>A CSV patch list to print or share</li>
           </ul>
         </div>
         <figure>
-          <div class="np-media np-cut"><img src="img/feature-patch.webp" width="1572" height="453" loading="lazy" alt="The Patch panel: two controllers, Left on Art-Net and Right on DDP; Right selected, its outputs set by pixels (680 RGB pixels each), with each output's first and last channel and its fixtures' channels"></div>
+          <div class="np-media np-cut"><img src="img/feature-patch.webp" width="1572" height="495" loading="lazy" alt="The Patch panel: two controllers on Art-Net; Right selected, its Patch mode on Pix (pixels per output, 4 outputs of 400 RGB pixels, each next output from the channel after the last), with each output's first and last address and its fixtures' universes and channels"></div>
         </figure>
       </article>
 
@@ -719,7 +720,7 @@
         </a>
       </div>
       <div class="np-dlmeta">
-        <span>Latest: <span data-np="version">v1.6.4</span><span data-np="date"></span></span>
+        <span>Latest: <span data-np="version">v1.6.6</span><span data-np="date"></span></span>
         <a data-np-href="/releases/latest" href="https://github.com/nouled-studio/nouPix/releases/latest">Release notes</a>
         <a data-np-href="/releases" href="https://github.com/nouled-studio/nouPix/releases">All versions</a>
         <a data-np-href="" href="https://github.com/nouled-studio/nouPix">Source code</a>
@@ -742,7 +743,7 @@
           <pre><code><span class="p">$ </span>git clone <span data-np-clone>https://github.com/nouled-studio/nouPix.git</span>
 <span class="p">$ </span>cd nouPix
 <span class="p">$ </span>python3 noupix.py
-<span class="c">  nouPix 1.6.4
+<span class="c">  nouPix 1.6.6
   Interface   http://127.0.0.1:8080/</span></code></pre>
         </div>
       </div>
@@ -854,7 +855,7 @@
         <a href="#np-licence">Licence</a>
         <a href="https://www.nouled.com">nouled.com</a>
       </nav>
-      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.4</span> · free software under the GNU AGPL-3.0</p>
+      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.6</span> · free software under the GNU AGPL-3.0</p>
     </div>
   </footer>
 </div>
