@@ -924,15 +924,12 @@
       .catch(function () {});
   }
 
-  // After a download (or copying the commands), a quiet thank-you with a way to support nouPix: once, then
-  // not again for half a year. Kept only in this browser; nothing is sent anywhere.
-  var thanks = root.querySelector('#np-thanks'), KEY = 'noupix.thanks', SHOWN_FOR = 182 * 864e5;
-  var seen = function () { try { return Date.now() - (+localStorage.getItem(KEY) || 0) < SHOWN_FOR; } catch (e) { return false; } };
+  // After every download (or copying the commands), a quiet thank-you with a way to support nouPix.
+  var thanks = root.querySelector('#np-thanks');
   var hideThanks = function () { thanks.classList.remove('np-on'); thanks.setAttribute('aria-hidden', 'true'); };
   var showThanks = function () {
-    if (!thanks || seen()) return;
-    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-    setTimeout(function () { thanks.classList.add('np-on'); thanks.setAttribute('aria-hidden', 'false'); }, 900);
+    if (!thanks) return;
+    setTimeout(function () { thanks.classList.add('np-on'); thanks.setAttribute('aria-hidden', 'false'); }, 300);
   };
   if (thanks) {
     root.querySelectorAll('[data-np-asset],[data-np-copy]').forEach(function (a) { a.addEventListener('click', showThanks); });
