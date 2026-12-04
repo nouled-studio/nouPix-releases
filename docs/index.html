@@ -324,6 +324,17 @@
 #noupix .np-foot nav a:hover{color:var(--text)}
 #noupix .np-copy{width:100%;font:300 12.5px/1.5 var(--mono);color:#6c6c6c}
 @media (prefers-reduced-motion:reduce){#noupix *{transition:none!important;animation:none!important}}
+/* after a download: a quiet thank-you with a way to support it, once per visitor */
+#noupix .np-thanks{position:fixed;right:24px;bottom:24px;z-index:20;width:min(380px,calc(100vw - 32px));padding:26px 24px 22px;border:1px solid var(--line3);background:var(--bg1);transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+#noupix .np-thanks.np-on{transform:none;opacity:1;visibility:visible;transition:opacity .25s,transform .25s}
+#noupix .np-thanks b{display:block;font:700 18px/1.2 var(--label);letter-spacing:.04em;text-transform:uppercase}
+#noupix .np-thanks b span{text-transform:none}
+#noupix .np-thanks p{margin-top:10px;color:var(--text2);font-size:15px;line-height:1.55}
+#noupix .np-thanks .np-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#noupix .np-thanks .np-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:var(--muted);font:400 18px/1 var(--mono);cursor:pointer}
+#noupix .np-thanks .np-x:hover{color:var(--text)}
+@media (max-width:560px){#noupix .np-thanks{right:16px;bottom:16px}}
+@media (prefers-reduced-motion:reduce){#noupix .np-thanks,#noupix .np-thanks.np-on{transition:none;transform:none}}
 </style>
 
 <div id="noupix" data-repo="https://github.com/nouled-studio/nouPix">
@@ -843,6 +854,16 @@
     </div>
   </section>
 
+  <aside class="np-thanks np-cut" id="np-thanks" role="dialog" aria-labelledby="np-thanks-t" aria-hidden="true">
+    <button class="np-x" type="button" aria-label="Close" data-np-thanks-close>×</button>
+    <b id="np-thanks-t">Enjoying <span>nouPix</span>?</b>
+    <p>Thanks for downloading it. nouPix is free and open source, made in spare time. If it helps your work, you can support it on GitHub Sponsors.</p>
+    <div class="np-btns">
+      <a class="np-btn sm primary" href="https://github.com/sponsors/nouled-studio" rel="noopener" target="_blank" data-np-thanks-close>Sponsor on GitHub</a>
+      <button class="np-btn sm" type="button" data-np-thanks-close>Not now</button>
+    </div>
+  </aside>
+
   <footer class="np-foot">
     <div class="np-wrap">
       <svg viewBox="-4 -4 248.72 72" role="img" aria-label="nouPix"><path d="M0.5,8 L8,0.5 L63.5,0.5 L63.5,56 L56,63.5 L0.5,63.5 Z" fill="#000000" stroke="#2C2C2C" stroke-width="0.6"/><circle cx="32" cy="32" r="20" fill="none" stroke="#F0F0F0" stroke-width="1.2"/><path d="M3,32 H25 M39,32 H61 M25,24 L39,32 L25,40 Z M39,24 V40" fill="none" stroke="#F0F0F0" stroke-width="1.2" stroke-linejoin="miter"/><path d="M30.79,23.62 L34.19,17.23 M34.71,25.86 L38.11,19.47" fill="none" stroke="#FF3B3B" stroke-width="1.2"/><path d="M35.48,14.79 L35.28,17.81 L33.09,16.65 Z M39.4,17.03 L39.2,20.05 L37.01,18.89 Z" fill="#FF3B3B"/><g transform="translate(82.000 14.080) scale(2.0480) translate(1.250 -7.750)"><path fill="none" stroke="#F0F0F0" stroke-width="1.25" stroke-linejoin="miter" d="M0,24 L0,16 L2.5,13.5 L11.5,13.5 L11.5,24 M15,16 L17.5,13.5 L26.5,13.5 L26.5,21.5 L24,24 L15,24 Z M30,13.5 L30,24 L39,24 L41.5,21.5 L41.5,13.5 M45,24 L45,11.5 L47.5,9 L56.5,9 L56.5,15.5 L54,18 L45,18 M60,13.5 L60,24"/><rect x="59.075" y="9.2" width="1.85" height="1.85" rx="0.74" fill="#FF3B3B"/><g fill="#F0F0F0"><rect x="62.575" y="12.575" width="1.85" height="1.85" rx="0.74"/><rect x="65.45" y="15.2" width="1.85" height="1.85" rx="0.74"/><rect x="68.325" y="17.825" width="1.85" height="1.85" rx="0.74"/><rect x="71.2" y="20.45" width="1.85" height="1.85" rx="0.74"/><rect x="74.075" y="23.075" width="1.85" height="1.85" rx="0.74"/><rect x="74.075" y="12.575" width="1.85" height="1.85" rx="0.74"/><rect x="71.2" y="15.2" width="1.85" height="1.85" rx="0.74"/><rect x="65.45" y="20.45" width="1.85" height="1.85" rx="0.74"/><rect x="62.575" y="23.075" width="1.85" height="1.85" rx="0.74"/></g></g></svg>
@@ -901,6 +922,22 @@
         });
       })
       .catch(function () {});
+  }
+
+  // After a download (or copying the commands), a quiet thank-you with a way to support nouPix: once, then
+  // not again for half a year. Kept only in this browser; nothing is sent anywhere.
+  var thanks = root.querySelector('#np-thanks'), KEY = 'noupix.thanks', SHOWN_FOR = 182 * 864e5;
+  var seen = function () { try { return Date.now() - (+localStorage.getItem(KEY) || 0) < SHOWN_FOR; } catch (e) { return false; } };
+  var hideThanks = function () { thanks.classList.remove('np-on'); thanks.setAttribute('aria-hidden', 'true'); };
+  var showThanks = function () {
+    if (!thanks || seen()) return;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    setTimeout(function () { thanks.classList.add('np-on'); thanks.setAttribute('aria-hidden', 'false'); }, 900);
+  };
+  if (thanks) {
+    root.querySelectorAll('[data-np-asset],[data-np-copy]').forEach(function (a) { a.addEventListener('click', showThanks); });
+    thanks.querySelectorAll('[data-np-thanks-close]').forEach(function (b) { b.addEventListener('click', hideThanks); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideThanks(); });
   }
 
   // Copy the commands of the terminal box
