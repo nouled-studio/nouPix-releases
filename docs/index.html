@@ -42,7 +42,6 @@
   "author": { "@type": "Organization", "name": "nouled studio" }
 }
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is nouPix?","acceptedAnswer":{"@type":"Answer","text":"nouPix is free, open-source LED pixel mapping software. You draw or import your LED fixtures (strips, matrices, rings, single lights), play effects, shaders, images, video, cameras or live streams on them, store looks as scenes, and send the result to your LED controllers over Art-Net, sACN or DDP."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. nouPix is free software under the GNU AGPL-3.0: no licence key, no paid edition. The full source code is on GitHub."}},{"@type":"Question","name":"Which computers does it run on?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 or newer and macOS 12 or newer have ready-made apps. Linux and Raspberry Pi run it from the source with Python 3.8 or newer."}},{"@type":"Question","name":"Which LED controllers does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any controller that takes Art-Net, sACN (E1.31) or DDP, including WLED. nouPix finds them on the network with Discovery and patches your fixtures onto their outputs."}}]}</script>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>html,body{margin:0;background:#000}</style>
@@ -171,11 +170,6 @@
 #noupix .np-sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:24px}
 #noupix .np-sechead h2{font:700 clamp(32px,4.4vw,56px)/1.02 var(--label);letter-spacing:.02em;text-transform:uppercase}
 #noupix .np-sechead .np-mono{color:var(--red);font-size:14px}
-#noupix .np-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
-#noupix .np-q{border-top:1px solid var(--line3);padding-top:16px}
-#noupix .np-q h3{font:600 18px/1.3 var(--label);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
-#noupix .np-q p{margin:0;color:var(--text2)}
-@media (max-width:800px){#noupix .np-faq{grid-template-columns:1fr}}
 #noupix .np-secsub{max-width:640px;margin-bottom:64px;color:var(--text2)}
 /* a strip of pixels between sections, with a light running along it */
 #noupix .np-strip{display:block;width:100%;height:16px;margin-top:136px}
@@ -365,7 +359,7 @@
         <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
         <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
       </div>
-      <p class="np-meta"><span data-np="version">v1.6.6</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      <p class="np-meta"><span data-np="version">v1.6.7</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
     </div>
     <div class="np-wrap">
       <div class="np-zone np-shotwrap">
@@ -499,7 +493,9 @@
             <li>Window capture, for example from other VJ software</li>
             <li><b>NDI and OMT streams in</b> from Resolume, TouchDesigner, OBS and other computers, as a source on any layer</li>
             <li>Macros: speed, intensity, saturation and two colours for every effect at once</li>
+            <li><b>Colour palettes</b>: your show's colours by name; change one and every effect, scene and light using it follows</li>
           </ul>
+          <figure class="np-panel" style="margin-top:28px;max-width:300px"><img src="img/feature-palettes.webp" width="544" height="584" loading="lazy" alt="The colour picker's Colour palettes: Color A linked to Signal red of the palette Show, the palettes Show and Whites, + New palette and + Preset palette"><figcaption>Colour palettes, in the colour picker</figcaption></figure>
         </div>
         <figure>
           <div class="np-media np-cut"><video data-np-video autoplay muted loop playsinline preload="metadata" poster="img/geometry-poster.jpg" width="1200" height="674" aria-label="Rings, triangles and a diamond matrix playing pulses, sweeps, spirals, comets, rain and checkerboards in red and white"><source src="img/geometry.mp4" type="video/mp4"></video></div>
@@ -558,36 +554,37 @@
             <li>Playlists of scenes with play times: in a loop, once, or handing over to another; each step's fade and play time on it, dragged or typed</li>
             <li>Keys 1–9 play the scenes of the selected zone; a separate Scenes window for a second screen</li>
             <li><b>X-Fader</b>: one fader between two zones, their scenes side by side, with a live preview of each; Mix, Dip or Cut</li>
-            <li>Snapshots on scenes: each button shows what it plays</li>
+            <li>Snapshots on scenes, taken as you store them: each button shows what it plays</li>
+            <li><b>Cue lists and timelines as tiles</b> beside the scenes: a click is GO or plays it; each row's master dims only the zones it plays, and a tile can stop the other zones</li>
           </ul>
         </div>
         <figure>
-          <div class="np-media np-cut"><img src="img/feature-scenes.webp" width="1572" height="453" loading="lazy" alt="The Scenes panel with the X-Fader on: Diamond (A) on the left and Prism (B) on the right, side by side, each with its level, + Store, its scenes in snapshots with their fade times and a Show playlist; at the bottom the X-Fader, with the previews of Diamond and Prism and its fader a third of the way across"></div>
+          <div class="np-media np-cut"><img src="img/feature-scenes.webp" width="1567" height="690" loading="lazy" alt="The Scenes panel: the zones Rings, Prism, Diamond and Lines with their scenes in snapshots, then the Cue lists row with the tile of Opening night (cue 2 playing, cue 3 on standby) and the Timelines row with the tile of Main show playing, each row with its master and stop"></div>
         </figure>
       </article>
 
       <article class="np-feat np-wide np-zone">
-        <span class="np-ztag"><b>Zone 07</b> beta <i>●</i></span>
+        <span class="np-ztag"><b>Zone 07</b> 100% <i>●</i></span>
         <div class="np-ftext">
           <div>
           <p class="np-fnum">07 <i>/ Cues &amp; timeline</i></p>
           <h3>Run the show cue by cue, or on a timeline</h3>
-          <p>Two new ways to play scenes, both in beta: try them, and say on GitHub what you miss.</p>
+          <p>Two more ways to play scenes: by hand, cue after cue, or in time with your music.</p>
           </div>
           <ul class="np-list">
-            <li><b>Cue lists</b>: GO (or Space) plays the cue on standby. A cue plays scenes in the zones you choose, takes their levels somewhere and sets effects' controls, all over its fade</li>
+            <li><b>Cue lists</b>: GO (or Space) plays the cue on standby. A cue plays or stops scenes in the zones you choose, takes their levels somewhere and sets effects' controls, all over its fade</li>
             <li>A cue can go on to the next, or to another, by itself after a wait; Back and Stop; as many cue lists as you like</li>
             <li><b>Timeline</b>: scenes as clips on a track per zone, in time with your music on as many audio tracks as you need, each trimmed, moved and with its own volume</li>
-            <li>Keyframes on any clip: its level and any control of its effects, colours included, moving straight, eased or held</li>
+            <li>A track per control under each clip: keys on its level and any control of its effects, colours as a band, moving straight, easing in or out, or held; fades drawn as ramps you can ease</li>
             <li>The tempo and bar 1 found in the audio by themselves; markers for the intro, the drop, the break; clips fade, crossfade and stack on lanes</li>
             <li>Scenes, Cue lists and Timeline each go at the bottom, on either side, or in a window of their own for another screen</li>
           </ul>
         </div>
         <figure>
-          <div class="np-media np-cut"><img src="img/feature-timeline.webp" width="1572" height="936" loading="lazy" alt="The Timeline: two audio tracks with their waveforms, a riser fading in on its volume line, markers Intro, Build up, Drop and Outro; a track per zone (Diamond, Prism on two lanes, Rings, Lines) with scene clips showing their snapshots, one unfolded with keyframes on its level and two of its controls; the ruler in bars and the playhead in red"></div>
+          <div class="np-media np-cut"><img src="img/feature-timeline.webp" width="1800" height="720" loading="lazy" alt="The Timeline Main show: the audio track with markers Intro, Build up and Drop; a head per zone (Rings, Prism on two lanes, Diamond, Lines) over scene clips showing their snapshots, the opacity line and fade ramps on each; the Chevrons clip unfolded with a track for its Speed and a colour band for its Color A; the ruler in bars and the playhead in red"></div>
         </figure>
         <figure>
-          <div class="np-media np-cut"><img src="img/feature-cues.webp" width="1860" height="520" loading="lazy" alt="The Cue lists in a window of their own, Opening night: GO, cue 3 on standby outlined in red, cue 2 playing in white with its progress line and going on by itself, and each cue's actions, fade and what comes after"></div>
+          <div class="np-media np-cut"><img src="img/feature-cues.webp" width="1567" height="627" loading="lazy" alt="The cue list Opening night: GO, cue 3 on standby outlined in red, cue 2 playing in white and going on by itself, and each cue's actions (a scene played, a zone stopped, an effect's control set), fade and what comes after"></div>
         </figure>
       </article>
 
@@ -731,7 +728,7 @@
         </a>
       </div>
       <div class="np-dlmeta">
-        <span>Latest: <span data-np="version">v1.6.6</span><span data-np="date"></span></span>
+        <span>Latest: <span data-np="version">v1.6.7</span><span data-np="date"></span></span>
         <a data-np-href="/releases/latest" href="https://github.com/nouled-studio/nouPix/releases/latest">Release notes</a>
         <a data-np-href="/releases" href="https://github.com/nouled-studio/nouPix/releases">All versions</a>
         <a data-np-href="" href="https://github.com/nouled-studio/nouPix">Source code</a>
@@ -754,7 +751,7 @@
           <pre><code><span class="p">$ </span>git clone <span data-np-clone>https://github.com/nouled-studio/nouPix.git</span>
 <span class="p">$ </span>cd nouPix
 <span class="p">$ </span>python3 noupix.py
-<span class="c">  nouPix 1.6.6
+<span class="c">  nouPix 1.6.7
   Interface   http://127.0.0.1:8080/</span></code></pre>
         </div>
       </div>
@@ -788,18 +785,6 @@
         </a>
       </div>
       <p class="np-helpnote">The essentials are also in the <a data-np-href="#readme" href="https://github.com/nouled-studio/nouPix#readme">README</a>, every feature in detail in the <a data-np-href="/blob/main/docs/user-guide.md" href="https://github.com/nouled-studio/nouPix/blob/main/docs/user-guide.md">full reference</a>. nouPix is a free project with no support service: report bugs and requests on GitHub (you need a free GitHub account). Check the <a data-np-href="/issues" href="https://github.com/nouled-studio/nouPix/issues">open issues</a> first: yours may be there already.</p>
-    </div>
-  </section>
-
-  <section class="np-sec" id="np-faq">
-    <div class="np-wrap">
-      <div class="np-sechead"><span class="np-mono">//</span><h2>Questions</h2></div>
-      <div class="np-faq">
-        <div class="np-q"><h3>What is nouPix?</h3><p>nouPix is free, open-source LED pixel mapping software. You draw or import your LED fixtures (strips, matrices, rings, single lights), play effects, shaders, images, video, cameras or live streams on them, store looks as scenes, and send the result to your LED controllers over Art&#8209;Net, sACN or DDP.</p></div>
-        <div class="np-q"><h3>Is it really free?</h3><p>Yes. nouPix is free software under the GNU AGPL-3.0: no licence key, no paid edition. The full source code is on GitHub.</p></div>
-        <div class="np-q"><h3>Which computers does it run on?</h3><p>Windows 10 or newer and macOS 12 or newer have ready-made apps. Linux and Raspberry Pi run it from the source with Python 3.8 or newer.</p></div>
-        <div class="np-q"><h3>Which LED controllers does it work with?</h3><p>Any controller that takes Art&#8209;Net, sACN (E1.31) or DDP, including WLED. nouPix finds them on the network with Discovery and patches your fixtures onto their outputs.</p></div>
-      </div>
     </div>
   </section>
 
@@ -876,7 +861,7 @@
         <a href="#np-licence">Licence</a>
         <a href="https://www.nouled.com">nouled.com</a>
       </nav>
-      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.6</span> · free software under the GNU AGPL-3.0</p>
+      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.6.7</span> · free software under the GNU AGPL-3.0</p>
     </div>
   </footer>
 </div>
