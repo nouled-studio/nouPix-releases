@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nouPix · Free, open-source LED pixel mapping software</title>
-<meta name="description" content="nouPix is free, open-source LED mapping software for LED installations: map LED strips, matrices and pixels, play effects, shaders, video and live input in zones and layers, follow the music, and send Art-Net, sACN or DDP. For macOS, Windows, Linux and Raspberry Pi.">
+<title>nouPix · Free LED pixel mapping software, in 2D and 3D</title>
+<meta name="description" content="Free, open-source pixel mapping for LED installations: strips, matrices, tunnels, domes and cubes, in 2D and 3D. Effects, video, scenes and timelines over Art-Net, sACN and DDP.">
 <link rel="canonical" href="https://noupix.nouled.com/">
 <meta name="keywords" content="open source LED mapping software, free LED pixel mapping software, LED mapping program, pixel mapper, Art-Net software, sACN, DDP, WLED, LED matrix, LED installation software, DMX pixel mapping">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="nouPix">
 <meta property="og:url" content="https://noupix.nouled.com/">
-<meta property="og:title" content="nouPix · Free, open-source LED pixel mapping software">
+<meta property="og:title" content="nouPix · Free LED pixel mapping software, in 2D and 3D">
 <meta property="og:description" content="Map LED fixtures, play effects in zones and layers, follow the music, send Art-Net, sACN or DDP. Free and open source.">
 <meta property="og:image" content="https://noupix.nouled.com/img/og.jpg">
 <meta property="og:image:alt" content="nouPix, free open-source LED pixel mapping software, playing a geometric show in four zones">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nouPix · Free, open-source LED pixel mapping software">
+<meta name="twitter:title" content="nouPix · Free LED pixel mapping software, in 2D and 3D">
 <meta name="twitter:description" content="Map LED fixtures, play effects in zones and layers, follow the music, send Art-Net, sACN or DDP. Free and open source.">
 <meta name="twitter:image" content="https://noupix.nouled.com/img/og.jpg">
 <script type="application/ld+json">
@@ -219,6 +219,17 @@
 #noupix .np-znums div{padding:22px 20px 0 0}
 #noupix .np-znums b{display:block;font:700 24px/1.1 var(--label);letter-spacing:.02em;text-transform:uppercase}
 #noupix .np-znums span{display:block;margin-top:6px;color:var(--text2);font-size:15px;line-height:1.5}
+#noupix .np-3d .np-3dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:40px;align-items:end}
+#noupix .np-3d .np-beta{display:inline-block;margin-left:10px;padding:2px 6px;border:1px solid var(--red);color:var(--red);font:600 11px/1 var(--label);letter-spacing:.14em;vertical-align:middle}
+#noupix .np-3d .np-3dstage{margin-top:36px}
+#noupix .np-3dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:40px;list-style:none;padding:0}
+#noupix .np-3dcards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#000;border:1px solid var(--line)}
+#noupix .np-3dcards b{display:block;margin-top:14px;font:600 14px/1.2 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+#noupix .np-3dcards span{display:block;margin-top:6px;color:var(--text2);font-size:15px;line-height:1.45}
+#noupix .np-3dnote{margin-top:36px;color:var(--text2)}
+#noupix .np-3dnote a{color:var(--text);border-bottom:1px solid var(--red)}
+@media (max-width:900px){#noupix .np-3d .np-3dhead{grid-template-columns:minmax(0,1fr);gap:0}#noupix .np-3dcards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){#noupix .np-3dcards{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){#noupix .np-zones{padding:44px 20px 32px}#noupix .np-zgrid{grid-template-columns:minmax(0,1fr)}#noupix .np-zstage{grid-template-columns:minmax(0,1fr)}#noupix .np-panel{width:min(360px,100%);margin-left:auto}#noupix .np-znums{grid-template-columns:minmax(0,1fr);margin-top:40px}}
 
 /* coming next */
@@ -275,7 +286,7 @@
 @media (max-width:560px){#noupix .np-dl{grid-template-columns:minmax(0,1fr)}}
 
 /* help */
-#noupix .np-help{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#noupix .np-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:1200px){#noupix .np-help{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #noupix .np-help a{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border:1px solid var(--line2);background:var(--bg1);transition:border-color .15s}
 #noupix .np-help a:hover{border-color:var(--text2)}
@@ -359,7 +370,7 @@
         <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
         <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
       </div>
-      <p class="np-meta"><span data-np="version">v1.7.0</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      <p class="np-meta"><span data-np="version">v1.8.0</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
     </div>
     <div class="np-wrap">
       <div class="np-zone np-shotwrap">
@@ -413,7 +424,7 @@
           <p>Lay out the installation as it is built.</p>
           <ul class="np-list">
             <li>Lines, matrices, circles, paths, dots and a pen</li>
-            <li>Import an SVG of the building</li>
+            <li>Import an SVG, a 3D model (beta), a pixel list (CSV) or a .mad file (beta)</li>
             <li>Pixel count, colour order and wiring per fixture</li>
             <li>Pitch lock: the length sets the pixels, like a real strip</li>
           </ul>
@@ -423,11 +434,32 @@
         </figure>
       </article>
 
+      <article class="np-zones np-zone np-on np-3d" id="np-3d">
+        <span class="np-ztag"><b>Zone 02</b> 3D · beta <i>●</i></span>
+        <div class="np-3dhead">
+          <div>
+            <p class="np-fnum">02 <i>/ 3D</i><span class="np-beta">BETA</span></p>
+            <h3>Your rig, in space</h3>
+          </div>
+          <p>Build it as it will hang: tunnels, cubes, pyramids, domes. See it lit from any side, next to its 2D drawing, and choose how each picture falls on it.</p>
+        </div>
+        <div class="np-3dstage np-media np-cut"><video data-np-video autoplay muted loop playsinline preload="metadata" poster="img/3d-stage-poster.jpg" width="1280" height="720" aria-label="nouPix's 3D view: a tunnel of hexagons with red bars of light running through it, a pyramid with an upside-down red one inside it, and a turned cube, on a dark floor grid"><source src="img/3d-stage.mp4" type="video/mp4"></video></div>
+        <ul class="np-3dcards">
+          <li><img src="img/3d-card-shapes.webp" width="880" height="550" loading="lazy" alt="The + Add 3D menu with its twelve shapes, and the window of a dome"><b>Twelve shapes, ready to light</b><span>Type the size and the pixels. Every strip is a fixture.</span></li>
+          <li><img src="img/3d-card-import.webp" width="880" height="550" loading="lazy" alt="The Import 3D model window with a chandelier of rings and tubes"><b>Or bring your own model</b><span>OBJ, STL, glTF or DXF, or a list of pixels as a CSV.</span></li>
+          <li><img src="img/3d-card-draw.webp" width="880" height="550" loading="lazy" alt="A strip drawn in 3D, clicking onto another one's end"><b>Draw in space</b><span>The same tools as in 2D. Ends click together.</span></li>
+          <li><img src="img/3d-card-mapping.webp" width="880" height="550" loading="lazy" alt="The Mapping of a zone on Unroll: the picture with the strips over it, and the column lit by it"><b>A mapping for each zone</b><span>Flat, cylinder, sphere, or unrolled: every ring of a tunnel a line.</span></li>
+          <li><img src="img/3d-card-scenes.webp" width="880" height="550" loading="lazy" alt="The 2D and the 3D side by side: a tunnel of arches, its scenes under it"><b>Scenes that travel</b><span>Over the fade, the light glides from one mapping to the next.</span></li>
+          <li><img src="img/3d-card-wiring.webp" width="880" height="550" loading="lazy" alt="A tunnel of ten arches patched in four runs, where each output begins"><b>Wired in one click</b><span>Strips shared over your outputs, with the shortest cables.</span></li>
+        </ul>
+        <p class="np-3dnote">Working in 2D? Nothing changes. <a href="manuals/nouPix-3d.pdf" target="_blank" rel="noopener">Read the 3D manual (PDF) →</a></p>
+      </article>
+
       <article class="np-zones np-zone np-on" id="np-zones">
-        <span class="np-ztag"><b>Zone 02</b> 4 zones · 7 layers <i>●</i></span>
+        <span class="np-ztag"><b>Zone 03</b> 4 zones · 7 layers <i>●</i></span>
         <div class="np-zgrid">
           <div>
-            <p class="np-fnum">02 <i>/ Zones &amp; layers</i></p>
+            <p class="np-fnum">03 <i>/ Zones &amp; layers</i></p>
             <h3>Split the stage. Stack the looks.</h3>
             <p>Each <b>zone</b> plays its own content, scenes and level. Inside it, <b>layers</b> stack like in a video mixer.</p>
             <div class="np-blends" aria-label="Blend modes"><span>Alpha</span><span>Add</span><span>Screen</span><span>Multiply</span><span>Subtract</span><span class="on">Lighten</span><span>Darken</span><span>Difference</span></div>
@@ -479,9 +511,9 @@
       </article>
 
       <article class="np-feat np-flip np-zone">
-        <span class="np-ztag"><b>Zone 03</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 04</b> 100% <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">03 <i>/ Play</i></p>
+          <p class="np-fnum">04 <i>/ Play</i></p>
           <h3>Effects, shaders, video, capture and streams</h3>
           <p>From slow washes to hard chases.</p>
           <ul class="np-list">
@@ -499,9 +531,9 @@
       </article>
 
       <article class="np-feat np-zone">
-        <span class="np-ztag"><b>Zone 04</b> 124 bpm <i>●</i></span>
+        <span class="np-ztag"><b>Zone 05</b> 124 bpm <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">04 <i>/ Music</i></p>
+          <p class="np-fnum">05 <i>/ Music</i></p>
           <h3>Follow the music</h3>
           <p>nouPix finds the beat, or you tap it.</p>
           <ul class="np-list">
@@ -517,9 +549,9 @@
       </article>
 
       <article class="np-feat np-flip np-zone">
-        <span class="np-ztag"><b>Zone 05</b> touch <i>●</i></span>
+        <span class="np-ztag"><b>Zone 06</b> touch <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">05 <i>/ Touch</i></p>
+          <p class="np-fnum">06 <i>/ Touch</i></p>
           <h3>Let people play with the light</h3>
           <p>Visitors stir the light with a finger.</p>
           <ul class="np-list">
@@ -535,10 +567,10 @@
       </article>
 
       <article class="np-feat np-wide np-zone">
-        <span class="np-ztag"><b>Zone 06</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 07</b> 100% <i>●</i></span>
         <div class="np-ftext">
           <div>
-          <p class="np-fnum">06 <i>/ Scenes</i></p>
+          <p class="np-fnum">07 <i>/ Scenes</i></p>
           <h3>Store a look. Fade back to it</h3>
           <p>Build the show once, then play it.</p>
           </div>
@@ -555,10 +587,10 @@
       </article>
 
       <article class="np-feat np-wide np-zone">
-        <span class="np-ztag"><b>Zone 07</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 08</b> 100% <i>●</i></span>
         <div class="np-ftext">
           <div>
-          <p class="np-fnum">07 <i>/ Cues &amp; timeline</i></p>
+          <p class="np-fnum">08 <i>/ Cues &amp; timeline</i></p>
           <h3>Run the show cue by cue, or on a timeline</h3>
           <p>By hand, cue after cue, or in time with your music.</p>
           </div>
@@ -566,6 +598,7 @@
             <li><b>Cue lists</b>: GO plays the next cue; cues can follow by themselves</li>
             <li><b>Timeline</b>: scene clips per zone, on your audio</li>
             <li>A track per control with eased keys</li>
+            <li>Lanes in any order; clips copied and pasted</li>
             <li>Tempo and bar 1 found in the audio</li>
           </ul>
         </div>
@@ -578,17 +611,17 @@
       </article>
 
       <article class="np-feat np-wide np-zone">
-        <span class="np-ztag"><b>Zone 08</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 09</b> 100% <i>●</i></span>
         <div class="np-ftext">
           <div>
-          <p class="np-fnum">08 <i>/ Patch</i></p>
+          <p class="np-fnum">09 <i>/ Patch</i></p>
           <h3>Patch once. Send Art&#8209;Net, <span style="text-transform:none">sACN</span> and DDP</h3>
           <p>Drag fixtures onto outputs; the addresses follow.</p>
           </div>
           <ul class="np-list">
             <li>Art-Net, sACN and DDP together</li>
             <li>Patch by universes, pixels or by hand, as the device is set up</li>
-            <li>Discovery, Channel monitor, CSV patch list</li>
+            <li>Discovery, Channel monitor, CSV patch list, every pixel's address</li>
             <li>16-bit, RGBW, tunable white, dimming curves</li>
             <li>Highlight to find every fixture on site</li>
           </ul>
@@ -599,9 +632,9 @@
       </article>
 
       <article class="np-feat np-zone">
-        <span class="np-ztag"><b>Zone 09</b> learn <i>●</i></span>
+        <span class="np-ztag"><b>Zone 10</b> learn <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">09 <i>/ Control</i></p>
+          <p class="np-fnum">10 <i>/ Control</i></p>
           <h3>Control it from MIDI, OSC or a lighting desk</h3>
           <p>Press Learn, move a fader or send a message, click what it moves.</p>
           <ul class="np-list">
@@ -618,9 +651,9 @@
       </article>
 
       <article class="np-feat np-flip np-zone">
-        <span class="np-ztag"><b>Zone 10</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 11</b> 100% <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">10 <i>/ Remote</i></p>
+          <p class="np-fnum">11 <i>/ Remote</i></p>
           <h3>Play it from a phone</h3>
           <p>Phones and tablets log in with a role.</p>
           <ul class="np-list">
@@ -635,9 +668,9 @@
       </article>
 
       <article class="np-feat np-zone">
-        <span class="np-ztag"><b>Zone 11</b> 100% <i>●</i></span>
+        <span class="np-ztag"><b>Zone 12</b> 100% <i>●</i></span>
         <div class="np-ftext">
-          <p class="np-fnum">11 <i>/ Look</i></p>
+          <p class="np-fnum">12 <i>/ Look</i></p>
           <h3>Black for the show. White for daylight</h3>
           <p>Black, so the light is the brightest thing on screen. White in one click.</p>
           <ul class="np-list">
@@ -704,12 +737,13 @@
         </a>
       </div>
       <div class="np-dlmeta">
-        <span>Latest: <span data-np="version">v1.7.0</span><span data-np="date"></span></span>
+        <span>Latest: <span data-np="version">v1.8.0</span><span data-np="date"></span></span>
         <a data-np-href="/releases/latest" href="https://github.com/nouled-studio/nouPix/releases/latest">Release notes</a>
         <a data-np-href="/releases" href="https://github.com/nouled-studio/nouPix/releases">All versions</a>
         <a data-np-href="" href="https://github.com/nouled-studio/nouPix">Source code</a>
         <a href="manuals/nouPix-getting-started.pdf" target="_blank" rel="noopener">Getting started (PDF)</a>
         <a href="manuals/nouPix-control.pdf" target="_blank" rel="noopener">Control: MIDI, OSC and DMX in (PDF)</a>
+        <a href="manuals/nouPix-3d.pdf" target="_blank" rel="noopener">3D, beta (PDF)</a>
         <span>Free. Nothing else to install.</span>
       </div>
 
@@ -726,7 +760,7 @@
           <pre><code><span class="p">$ </span>git clone <span data-np-clone>https://github.com/nouled-studio/nouPix.git</span>
 <span class="p">$ </span>cd nouPix
 <span class="p">$ </span>python3 noupix.py
-<span class="c">  nouPix 1.7.0
+<span class="c">  nouPix 1.8.0
   Interface   http://127.0.0.1:8080/</span></code></pre>
         </div>
       </div>
@@ -748,6 +782,9 @@
         </a>
         <a class="np-cut" href="manuals/nouPix-control.pdf" target="_blank" rel="noopener">
           <b>Control</b><span>MIDI, OSC and DMX in, in eight pages.</span><span class="np-go">Open the PDF →</span>
+        </a>
+        <a class="np-cut" href="manuals/nouPix-3d.pdf" target="_blank" rel="noopener">
+          <b>3D (beta)</b><span>Shapes, models, mappings, patching in space.</span><span class="np-go">Open the PDF →</span>
         </a>
         <a class="np-cut" data-np-href="/issues/new?labels=bug&amp;title=Bug%3A%20" href="https://github.com/nouled-studio/nouPix/issues/new?labels=bug&amp;title=Bug%3A%20">
           <b>Report a bug</b><span>What you did, what happened, your version.</span><span class="np-go">Open a bug report →</span>
@@ -834,7 +871,7 @@
         <a href="#np-licence">Licence</a>
         <a href="https://www.nouled.com">nouled.com</a>
       </nav>
-      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.7.0</span> · free software under the GNU AGPL-3.0</p>
+      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.8.0</span> · free software under the GNU AGPL-3.0</p>
     </div>
   </footer>
 </div>
