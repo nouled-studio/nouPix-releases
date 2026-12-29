@@ -116,13 +116,24 @@
 #noupix canvas[data-led]{pointer-events:none}
 
 /* hero */
-#noupix .np-hero{position:relative;padding:92px 0 0}
-#noupix .np-field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-#noupix .np-hero .np-wrap{z-index:1}
-#noupix .np-hero h1{margin-top:22px;font:700 clamp(46px,7.6vw,108px)/.94 var(--label);letter-spacing:.01em;text-transform:uppercase;max-width:11ch}
-#noupix .np-hero h1 span{display:block}
-#noupix .np-hero h1 .np-dim{color:transparent;-webkit-text-stroke:1.2px var(--text2)}
+#noupix .np-hero{position:relative;padding:28px 0 0}
+#noupix .np-film{position:relative;width:min(100%,max(320px,calc((100svh - 330px)*16/9)));margin:20px auto 0}
+#noupix .np-film video{width:100%}
+#noupix .np-sound{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;border:1px solid var(--line3);background:rgba(0,0,0,.72);color:var(--text);font:600 11.5px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#noupix .np-sound[hidden]{display:none}
+#noupix .np-sound:hover{border-color:var(--text2)}
+#noupix .np-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+#noupix .np-sound .np-on,#noupix .np-sound[aria-pressed="true"] .np-off{display:none}
+#noupix .np-sound[aria-pressed="true"] .np-on{display:inline}
+#noupix .np-sound[aria-pressed="true"]{border-color:var(--red)}
+#noupix .np-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:end;margin-top:22px}
+#noupix .np-hero h1{font:700 clamp(26px,3vw,42px)/1.05 var(--label);letter-spacing:.01em;text-transform:uppercase}
 #noupix .np-hero h1 .np-r{color:var(--red)}
+#noupix .np-intro .np-lede{margin-top:12px;max-width:640px;font-size:17px;line-height:1.5}
+#noupix .np-intro .np-cta{margin-top:0}
+#noupix .np-intro .np-meta{margin-top:12px;font-size:12px}
+@media (max-width:560px){#noupix .np-sound{right:10px;bottom:6px;min-width:44px;min-height:44px;justify-content:center;padding:0}#noupix .np-sound span{display:none}}
+@media (max-width:980px){#noupix .np-intro{grid-template-columns:minmax(0,1fr)}}
 #noupix .np-lede{margin-top:28px;max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--text2)}
 #noupix .np-lede b{font-weight:400;color:var(--text)}
 #noupix .np-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
@@ -137,7 +148,7 @@
 #noupix .np-corner{position:absolute;width:16px;height:16px;border:0 solid var(--text2)}
 #noupix .np-corner.tl{left:-1px;top:-1px;border-left-width:1px;border-top-width:1px}
 #noupix .np-corner.br{right:-1px;bottom:-1px;border-right-width:1px;border-bottom-width:1px}
-@media (max-width:900px){#noupix .np-field{opacity:.42}#noupix .np-shotwrap{padding:14px;margin-top:64px}}
+@media (max-width:900px){#noupix .np-shotwrap{padding:14px;margin-top:64px}}
 
 /* facts strip */
 #noupix .np-facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
@@ -361,16 +372,25 @@
   </header>
 
   <section class="np-hero" id="np-top">
-    <canvas class="np-field" data-led="hero" aria-hidden="true"></canvas>
     <div class="np-wrap">
       <p class="np-label"><span class="np-red">LED pixel mapping software</span> · Art&#8209;Net · Free &amp; open source</p>
-      <h1><span>Draw it.</span><span class="np-dim">Patch it.</span><span>Light it<span class="np-r" style="display:inline">.</span></span></h1>
-      <p class="np-lede"><b>Free, open-source LED mapping.</b> Draw your fixtures, play effects and video on them, send Art-Net, sACN or DDP. On macOS, Windows, Linux and Raspberry Pi.</p>
-      <div class="np-cta">
-        <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
-        <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
+    </div>
+    <div class="np-film" id="np-film">
+      <video data-np-video autoplay muted loop playsinline preload="metadata" poster="img/eight-poster.jpg" width="1280" height="720" aria-label="A light show made in nouPix: a tunnel of eight arches of LEDs playing to music, seen in 3D and in nouPix's timeline"><source src="img/eight-m.mp4#t=8" type="video/mp4" media="(max-width:700px)"><source src="img/eight.mp4#t=8" type="video/mp4"></video>
+      <button class="np-sound" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path class="np-off" d="M16 9.5l5 5m0-5l-5 5"/><path class="np-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Sound</span></button>
+    </div>
+    <div class="np-wrap np-intro">
+      <div>
+        <h1>Free, open&#8209;source LED mapping<span class="np-r">.</span></h1>
+        <p class="np-lede">Draw your fixtures, play effects and video on them, send Art-Net, sACN or DDP. On macOS, Windows, Linux and Raspberry Pi.</p>
       </div>
-      <p class="np-meta"><span data-np="version">v1.8.0</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      <div>
+        <div class="np-cta">
+          <a class="np-btn primary" href="#np-download">Download free <span class="np-arrow">↓</span></a>
+          <a class="np-btn" data-np-href="" href="https://github.com/nouled-studio/nouPix">Source on GitHub <span class="np-arrow">↗</span></a>
+        </div>
+        <p class="np-meta"><span data-np="version">v1.8.0</span> · macOS 12+ · Windows 10+ · Linux and Raspberry Pi from source · <span class="np-oss">AGPL-3.0</span></p>
+      </div>
     </div>
     <div class="np-wrap">
       <div class="np-zone np-shotwrap">
@@ -871,7 +891,7 @@
         <a href="#np-licence">Licence</a>
         <a href="https://www.nouled.com">nouled.com</a>
       </nav>
-      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.8.0</span> · free software under the GNU AGPL-3.0</p>
+      <p class="np-copy">© 2026 NOULED.STUDIO · nouPix <span data-np="version">v1.8.0</span> · free software under the GNU AGPL-3.0 · film music: The Abstract Under The Skin, by fugu_vibes</p>
     </div>
   </footer>
 </div>
@@ -942,6 +962,17 @@
   });
 
   // Videos: none for people who asked for less motion
+  // The film on the first page: silent until asked, and it rests while it is off the screen
+  var film = document.getElementById('np-film');
+  if (film) {
+    var fv = film.querySelector('video'), sb = film.querySelector('.np-sound'), want = !calm;
+    var say = function () { var on = !fv.muted; sb.setAttribute('aria-pressed', on); sb.setAttribute('aria-label', on ? 'Mute the video' : 'Play the video with sound'); };
+    var go = function () { var p = fv.play(); if (p) p.catch(function () {}); };
+    sb.hidden = false; say();
+    sb.addEventListener('click', function () { fv.muted = !fv.muted; if (!fv.muted) { want = true; go(); } });
+    fv.addEventListener('volumechange', say);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting) fv.pause(); else if (want) go(); }).observe(film);
+  }
   root.querySelectorAll('video[data-np-video]').forEach(function (v) { if (calm) { v.removeAttribute('autoplay'); v.pause(); } });
 
   /* ---------- LED canvases: a tiny pixel mapper ----------
