@@ -962,16 +962,25 @@
   });
 
   // Videos: none for people who asked for less motion
-  // The film on the first page: silent until asked, and it rests while it is off the screen
+  // The film on the first page plays with sound where the browser lets it; where it doesn't, silent until the first click, tap or key
+  // anywhere on the page. The button has the last word, and the film rests while it is off the screen
   var film = document.getElementById('np-film');
   if (film) {
-    var fv = film.querySelector('video'), sb = film.querySelector('.np-sound'), want = !calm;
+    var fv = film.querySelector('video'), sb = film.querySelector('.np-sound'), want = !calm, seen = true, HAND = ['pointerup', 'click', 'keydown'];
     var say = function () { var on = !fv.muted; sb.setAttribute('aria-pressed', on); sb.setAttribute('aria-label', on ? 'Mute the video' : 'Play the video with sound'); };
-    var go = function () { var p = fv.play(); if (p) p.catch(function () {}); };
+    var go = function () { var p = fv.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError' && !fv.muted) { fv.muted = true; go(); } }); return p; };
+    var done = function () { HAND.forEach(function (n) { document.removeEventListener(n, first, true); }); };
+    var first = function (e) {
+      if (film.querySelector('.np-sound').contains(e.target)) return;   // the button does its own
+      fv.muted = false;
+      if (!seen) return done();
+      var p = go(); if (p) p.then(function () { if (!fv.muted) done(); }, function () {});
+    };
     sb.hidden = false; say();
-    sb.addEventListener('click', function () { fv.muted = !fv.muted; if (!fv.muted) { want = true; go(); } });
+    sb.addEventListener('click', function () { done(); fv.muted = !fv.muted; if (!fv.muted) { want = true; go(); } });
     fv.addEventListener('volumechange', say);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting) fv.pause(); else if (want) go(); }).observe(film);
+    if (!calm) { HAND.forEach(function (n) { document.addEventListener(n, first, true); }); fv.muted = false; go(); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (!seen) fv.pause(); else if (want) go(); }).observe(film);
   }
   root.querySelectorAll('video[data-np-video]').forEach(function (v) { if (calm) { v.removeAttribute('autoplay'); v.pause(); } });
 
